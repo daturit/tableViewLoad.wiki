@@ -7,17 +7,21 @@ What you will learn in this post are how to use UITableViewDelegate and UITableV
     And link the delegate and datasource property of your UITableView to File’s owner like below.
 
 2- Go to header file of your ViewController, add new NSMutableDictionary property and add UITableViewDelegate, UITableViewDataSource protocols.
+
 @property(strong) NSDictionary *data;
 @property(strong, nonatomic) NSNumber *count;
 @property (strong, nonatomic) NSArray *results;
 @property (strong, nonatomic) NSMutableDictionary *cachedImages;
 
 3- Now go to main file of your ViewController, and initialize cacheImages dictionary on viewDidLoad:
+
 self.cachedImages = [[NSMutableDictionary alloc] init];
     self.results = [[NSMutableArray alloc] init];
 self.tableview.delegate = self;
+
 You might have a hint about what we are going to do. We are going to give unique name for each image and store them in cacheImages dictionary, so that, It will be cached on application until application gets killed / terminated. As TableView scrolls down, we check if the image for specified cell is cached previously, and if it is, we retrieve image from cache instead of making a request again. It will be all done with using GCD in TableViewDataSource methods with just a few lines of code! To make it clear, I will start pasting methods to ViewController we use, and explain each one of them.
 
+// //
 -(NSInteger) tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [self.count intValue];
 }
