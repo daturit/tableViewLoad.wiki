@@ -43,3 +43,16 @@ Nếu quan sát thì đoạn mã này chỉ khác với đoạn mã đầu tiên
        actualCat.move()
        // Tới đây actualCat chắc chắn sẽ không bị nil nên ta không cần ? ngay sau nó nữa :)
     }
+
+**Khi nào ta dùng “!”**
+
+Về cơ bản ta dùng “!” khi cực kỳ chắc chắn rằng biến có “!” sẽ luôn luôn có giá trị. Biến có “!” trên thật tế ta có thể hiểu nó là biến optional nhưng luôn được unwrap tự động mỗi khi ta dùng nó mà không cần phải thêm “?” phía sau nữa. Cơ chế này được biết đến với tên: **Implicit Unwrap Optional**. Như vậy rõ ràng có những biến trong app sẽ luôn có giá trị khởi tạo và không thay đổi xuyên suốt app thì ta có thể dùng “!” cho đỡ mắc công unwrap nó, cũng như việc check nó xem có nil hay là không.
+
+    var mayBeNil:String? = nil
+    mayBeNil! // CRASH vì unwrap 1 biến optional đang là nil
+
+    let neverNil:String? = "I'm not nil"
+    print(neverNil!.uppercaseString) // Phiền thật, đã là "let" (không thể thay đổi giá trị) và không nil ngay từ đầu rồi mà còn phải unwrap.
+
+    // Từ đó ta có thể dùng:
+    let neverNil:String! = "I'm not nil"
