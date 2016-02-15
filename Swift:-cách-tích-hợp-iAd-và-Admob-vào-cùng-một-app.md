@@ -156,3 +156,11 @@ Giờ đến ViewController. Với đoạn lúc nãy sẽ cần thêm như sau
             y: view.frame.height - appDelegate.adMobBannerAdView.frame.height / 2)
         view.addSubview(appDelegate.adMobBannerAdView)
     }
+
+Thế là xong, giờ chúng ta có một ad banner đa năng mà
+
+* Khi iAd có ad thì ưu tiên load trước.
+* Khi iAd không có ad thì load AdMob lên thay thế.
+* Khi iAd có lại ad thì lại ẩn adMob đi để ưu tiên lên trước.
+
+Chúc các bạn may mắn!
