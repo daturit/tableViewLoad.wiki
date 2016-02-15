@@ -137,3 +137,22 @@ Giờ đến đoạn quan trọng nhất, trong hàm đã viết lúc nãy cho i
     func adViewDidReceiveAd(bannerView: GADBannerView!) {
         adMobBannerAdView.hidden = false
     }
+
+### Bước 2: ViewController
+
+Giờ đến ViewController. Với đoạn lúc nãy sẽ cần thêm như sau
+
+    override func viewWillAppear(animated: Bool) {
+        // iAd
+        appDelegate.iAdBannerAdView.center = CGPoint(
+            x: view.frame.midX, 
+            y:  view.frame.height - appDelegate.iAdBannerAdView.frame.height / 2)
+        view.addSubview(appDelegate.iAdBannerAdView)
+
+        // AdMob
+        appDelegate.adMobBannerAdView.rootViewController = self
+        appDelegate.adMobBannerAdView.center = CGPoint(
+            x: view.frame.midX,
+            y: view.frame.height - appDelegate.adMobBannerAdView.frame.height / 2)
+        view.addSubview(appDelegate.adMobBannerAdView)
+    }
