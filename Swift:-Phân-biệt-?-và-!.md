@@ -72,3 +72,7 @@ Lúc này ta chỉ còn gặp phiền hà một chút vì thi thoảng XCode l�
 
     var yourName:String! = "Nga"
     sayHelloTo(yourName) // yourName ở đây là biến "!", vì đã unwrap tự động rồi nên sẽ không cần phải có chấm "!" lúc gọi trong sayHelloTo nữa
+
+Như vậy khi ta đang code ngon lành mà XCode nhắc mình thêm “!” nghĩa là các bạn đang gọi tới func nào đó mà iOS thiết kế cho tham số của nó không được phép nil. Và đây cũng là cách mà ta quyết định cho tham số cho hàm có thể được phép nil hay không.
+
+_**Hy vọng qua bài viết này mình đã giúp các bạn phần nào hiểu hơn về “?” và “!” trong Swift nhé :)**_
