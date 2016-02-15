@@ -105,3 +105,16 @@ Tích hợp Admob có vài bước cần chuẩn bị, đầu tiên (tất nhiê
   *   MessageUI
   *   StoreKit
   *   SystemConfiguration
+
+### Bước 1: AppDelegate.swift
+Giống như iAd, cần import và extend thêm protocol GADBannerViewDelegate
+
+    import GoogleMobileAds
+    class AppDelegate: UIResponder, UIApplicationDelegate, ADBannerViewDelegate, GADBannerViewDelegate {
+
+Sau đó tạo adbanner
+    var adMobBannerAdView: GADBannerView! = GADBannerView(adSize: kGADAdSizeSmartBannerPortrait)
+
+Kế là khởi tạo y chang iAd trong class, chỉ khác là ở trạng thái khởi tạo thì để delegate là nil
+    adMobBannerAdView.delegate = nil // attension!
+    adMobBannerAdView.hidden = true
