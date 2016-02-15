@@ -21,3 +21,25 @@ Nếu quan sát thì đoạn mã này chỉ khác với đoạn mã đầu tiên
 1. Trong câu lệnh thông thường, dấu “?” xuất hiện báo hiệu rằng nếu biến đó đang là nil thì toàn bộ những gì sau “?” sẽ không được thực thi, app sẽ không crash.
 
 1. “?” hoạt động như 1 màng mana shield (lá chắn phép trong game :D) bảo vệ cái biến đó. Vì thế sẽ có khái niệm wrapping và unwrapping mà khi tới “!” ta sẽ hiểu hơn.
+
+**Từ đó “?” trong các câu lệnh sau sẽ:**
+
+    class Cat {
+        func move() {}
+    }
+    class Dog {}
+
+    let animal:AnyObject = Cat()
+    let myCat = animal as? Cat 
+    // myCat lúc này sẽ không nil do nó chính là đối tượng Cat chẳng qua ta dùng đối tượng cha wrap nó vào. Vì vậy đây là      trường hợp down cast (hay còn gọi là unwrap).
+
+    let myDog = animal as? Dog 
+    // myDog lúc này sẽ là nil do biến animal không phải là đối tượng của class Dog
+
+    // Để kiểm tra 1 biến optional (?) có thực sự không bị nil hay không ta dùng:
+    if let actualCat = myCat {
+       // Đoạn code trong này sẽ được thực thi 
+       // actualCat chính là unwrap của myCat, hay dễ hiểu hơn nó chính là myCat
+       actualCat.move()
+       // Tới đây actualCat chắc chắn sẽ không bị nil nên ta không cần ? ngay sau nó nữa :)
+    }
