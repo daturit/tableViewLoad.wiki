@@ -113,9 +113,27 @@ Giống như iAd, cần import và extend thêm protocol GADBannerViewDelegate
     class AppDelegate: UIResponder, UIApplicationDelegate, ADBannerViewDelegate, GADBannerViewDelegate {
 
 Sau đó tạo adbanner
+
     var adMobBannerAdView: GADBannerView! = GADBannerView(adSize: kGADAdSizeSmartBannerPortrait)
 
 Kế là khởi tạo y chang iAd trong class, chỉ khác là ở trạng thái khởi tạo thì để delegate là nil
 
     adMobBannerAdView.delegate = nil // attension!
     adMobBannerAdView.hidden = true
+
+Giờ đến đoạn quan trọng nhất, trong hàm đã viết lúc nãy cho iAd thì ta sẽ khởi tạo AdMob
+
+    func bannerView(banner: ADBannerView!, didFailToReceiveAdWithError error: NSError!) {
+        iAdBannerAdView.hidden = true
+
+        // Try AdMob
+        adMobBannerAdView.delegate = self
+        adMobBannerAdView.adUnitID = adMobBannerAdID
+        let request = GADRequest()
+        request.testDevices = [ kGADSimulatorID ]; // Simulator
+        adMobBannerAdView.loadRequest(request)
+    }
+
+    func adViewDidReceiveAd(bannerView: GADBannerView!) {
+        adMobBannerAdView.hidden = false
+    }
