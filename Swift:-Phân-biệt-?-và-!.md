@@ -56,3 +56,19 @@ Về cơ bản ta dùng “!” khi cực kỳ chắc chắn rằng biến có �
 
     // Từ đó ta có thể dùng:
     let neverNil:String! = "I'm not nil"
+
+** Theo kinh nghiệm cá nhân của mình: nếu biến được khai báo với từ khóa “**let**" và có khởi tạo giá trị ngay thì ta có thể dùng “!” cho biến đó. Tương tự cho thuộc tính của một class mà trong hàm dựng nó luôn được gán vào 1 giá trị khác **nil**.
+
+Lúc này ta chỉ còn gặp phiền hà một chút vì thi thoảng XCode lại báo ta nên chèn “!” vào ngay sau biến tham số (nếu biến đó là “?”) khi ta gọi 1 hàm nào đó. Tại sao vậy nhỉ ???? Đoạn code sau đây sẽ làm sáng tỏ vấn đề:
+
+    func sayHelloTo(name:String) {
+        print(name.uppercaseString)
+    }
+
+    // sayHelloTo là 1 function có 1 tham số tên là name, kiểu dữ liệu là String. Nghĩa là name phải có giá trị thuộc kiểu        String, không optional, không được nil.
+
+    var myName:String? = "Anh Tuan"
+    sayHelloTo(myName!) // "!" ở đây là bắc buộc để unwrap
+
+    var yourName:String! = "Nga"
+    sayHelloTo(yourName) // yourName ở đây là biến "!", vì đã unwrap tự động rồi nên sẽ không cần phải có chấm "!" lúc gọi trong sayHelloTo nữa
