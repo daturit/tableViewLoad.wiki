@@ -83,3 +83,25 @@ Vậy là chúng ta đã có một instance của iAd trong appDelegate, bảo �
 Chú ý là nên dùng viewWillAppear chứ không phải viewDidLoad nhé.
 
 ### Tích hợp Admob
+Tích hợp Admob có vài bước cần chuẩn bị, đầu tiên (tất nhiên là) lập tài khoản, download SDK về và kéo thả vào project ... Những bước này đã có [hướng dẫn cụ thể của Google](https://developers.google.com/admob/ios/quick-start?hl=en) Khi làm theo cái này bạn chỉ cần làm đến phần build SDK như sau nhé.
+* Download SDK: link
+* Add vào project
+
+    ![](https://developers.google.com/admob/images/ios-quickstart-04.png)
+
+* Chọn file
+
+    ![](https://developers.google.com/admob/images/ios-quickstart-05.png)
+
+* Thêm thư viện cần thiết vào project
+  *   AdSupport
+  *   AudioToolbox
+  *   AVFoundation
+  *   CoreGraphics
+  *   CoreMedia
+  *   CoreTelephony
+  *   EventKit
+  *   EventKitUI
+  *   MessageUI
+  *   StoreKit
+  *   SystemConfiguration
