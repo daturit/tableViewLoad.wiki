@@ -116,5 +116,6 @@ Sau đó tạo adbanner
     var adMobBannerAdView: GADBannerView! = GADBannerView(adSize: kGADAdSizeSmartBannerPortrait)
 
 Kế là khởi tạo y chang iAd trong class, chỉ khác là ở trạng thái khởi tạo thì để delegate là nil
+
     adMobBannerAdView.delegate = nil // attension!
     adMobBannerAdView.hidden = true
